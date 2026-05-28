@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .top-btn {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .top-btn a {
+            text-decoration: none;
+            background-color: green;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .note-card {
+            background: white;
+            padding: 15px;
+            margin: 15px auto;
+            width: 70%;
+            border-radius: 8px;
+            box-shadow: 0px 0px 8px #ccc;
+        }
+
+        .actions a {
+            text-decoration: none;
+            margin-right: 10px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .view-btn {
+            background-color: blue;
+        }
+
+        .edit-btn {
+            background-color: orange;
+        }
+
+        .delete-btn {
+            background-color: red;
+        }
+
+        .pinned {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Notes List</h1>
+
+    <div class="top-btn">
+        <a href="{% url 'notes_create' %}">+ Add New Note</a>
+    </div>
+
+    {% for note in notes %}
+        <div class="note-card">
+            <h3>
+                {{ note.title }}
+                {% if note.is_pinned %}
+                    <span class="pinned">📌 Pinned</span>
+                {% endif %}
+            </h3>
+            <p><strong>Category:</strong> {{ note.category }}</p>
+            <p><strong>Content:</strong> {{ note.content|truncatewords:20 }}</p>
+            <p><strong>Created At:</strong> {{ note.created_at }}</p>
+            <p><strong>Updated At:</strong> {{ note.updated_at }}</p>
+
+            <div class="actions">
+                <a href="{% url 'notes_detail' note.id %}" class="view-btn">View</a>
+                <a href="{% url 'notes_update' note.id %}" class="edit-btn">Edit</a>
+                <a href="{% url 'notes_delete' note.id %}" class="delete-btn">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No notes available.</p>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Note Detail</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 8px #ccc;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            margin-right: 10px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: orange;
+        }
+
+        .back-btn {
+            background-color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>{{ note.title }}</h2>
+
+        <p><strong>Category:</strong> {{ note.category }}</p>
+        <p><strong>Content:</strong> {{ note.content }}</p>
+        <p><strong>Pinned:</strong> {% if note.is_pinned %}Yes{% else %}No{% endif %}</p>
+        <p><strong>Created At:</strong> {{ note.created_at }}</p>
+        <p><strong>Updated At:</strong> {{ note.updated_at }}</p>
+
+        <a href="{% url 'notes_update' note.id %}" class="edit-btn">Edit</a>
+        <a href="{% url 'notes_list' %}" class="back-btn">Back</a>
+    </div>
+
+</body>
+</html>

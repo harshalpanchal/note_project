@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ page_title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 30px;
+        }
+
+        .container {
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 8px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-field {
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>{{ page_title }}</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <p>
+                <label>Title:</label>
+                {{ form.title }}
+            </p>
+
+            <p>
+                <label>Content:</label>
+                {{ form.content }}
+            </p>
+
+            <p>
+                <label>Category:</label>
+                {{ form.category }}
+            </p>
+
+            <p class="checkbox-field">
+                <label>Pin this note:</label>
+                {{ form.is_pinned }}
+            </p>
+
+            <button type="submit">Save</button>
+            <a href="{% url 'notes_list' %}">Back</a>
+        </form>
+    </div>
+
+</body>
+</html>
